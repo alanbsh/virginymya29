@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questions et messages | Virginy &amp; Mya</title>
+<meta name="description" content="Les questions qu'on pose souvent sur Virginy, Mya, Vicky et Bonny, et un formulaire pour lui écrire.">
+<link rel="canonical" href="https://alanbsh.github.io/virginymya29/faq">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://alanbsh.github.io/virginymya29/faq">
+<meta property="og:title" content="Questions et messages | Virginy &amp; Mya">
+<meta property="og:description" content="Les questions qu'on pose souvent sur Virginy, Mya, Vicky et Bonny, et un formulaire pour lui écrire.">
+<meta property="og:image" content="https://alanbsh.github.io/virginymya29/images/plage-1600.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&amp;family=TikTok+Sans:wght@300..900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Avant l'affichage, pour éviter un flash blanc en mode sombre
+  (function(){
+    var t; try{ t = localStorage.getItem('vm29-theme'); }catch(e){}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<div class="scene c-mya">
+<header class="large haut">
+  <a class="nom" href="index.html">Virginy &amp; Mya</a>
+  <a class="ancre" href="index.html#videos">Vidéos</a>
+  <a class="ancre" href="index.html#tribu">La tribu</a>
+  <a href="faq.html">Questions</a>
+  <button class="theme" type="button" aria-label="Changer entre thème clair et sombre">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+</header>
+<div class="large titre-page">
+  <h1>Questions</h1>
+  <p>Ce qu'on demande souvent sur la tribu, et de quoi écrire à Virginy.</p>
+</div>
+</div>
+
+<main>
+<div class="large questions">
+  <div>
+    <details><summary>Qui est Virginy ?</summary><p>Une créatrice de contenu du Finistère, qui filme son quotidien avec Mya, Vicky et Bonny. Tu peux en lire plus sur <a href="virginy.html">sa page</a>.</p></details>
+    <details><summary>Qui sont Mya, Vicky et Bonny ?</summary><p><a href="mya.html">Mya</a> est une berger australien de 10 ans, championne d'obéissance. <a href="vicky.html">Vicky</a>, même race, a 2 ans et adore les chats. <a href="bonny.html">Bonny</a> est un chat de gouttière, la petite dernière.</p></details>
+    <details><summary>Pourquoi Mya et Vicky ont-elles la tête blanche ?</summary><p>C'est génétique. Chez le berger australien, la quantité de blanc change beaucoup d'un chien à l'autre.</p><p>Quand le blanc couvre la tête et les oreilles, le risque de surdité est un peu plus élevé. C'est pour ça que les éleveurs y font attention.</p></details>
+    <details><summary>Où suivre la tribu ?</summary><p>Sur <a href="https://www.tiktok.com/@virginy_mya29" target="_blank" rel="noopener">TikTok</a> et <a href="https://www.instagram.com/virginy_mya29" target="_blank" rel="noopener">Instagram</a>, c'est @virginy_mya29. Sur <a href="https://www.youtube.com/@myaetcompagnie" target="_blank" rel="noopener">YouTube</a>, la chaîne s'appelle Mya &amp; compagnie. Sur <a href="https://www.facebook.com/people/Virginy-Myaofficiel/61582065881699/" target="_blank" rel="noopener">Facebook</a>, cherche Virginy Myaofficiel.</p></details>
+    <details><summary>Virginy répond-elle aux messages ?</summary><p>Elle les lit tous, mais ne peut pas toujours répondre à chacun. Laisse ton email si tu veux une réponse.</p></details>
+    <blockquote class="mot">
+      <p>Super site ! Facile à naviguer et pratique pour apprendre à mieux connaître les loulous ! Love 💓</p>
+      <footer>Déborah</footer>
+    </blockquote>
+  </div>
+
+  <section class="ecrire" id="ecrire">
+    <h2>Écrire à Virginy</h2>
+    <p>Une question, un avis, un petit mot pour la tribu : c'est ici.</p>
+    <form id="formulaire" action="https://formspree.io/f/xdeonopr" method="POST">
+      <label for="name">Ton prénom</label>
+      <input id="name" name="name" autocomplete="given-name" required>
+      <label for="email">Ton email <small>(facultatif, pour recevoir une réponse)</small></label>
+      <input type="email" id="email" name="email" autocomplete="email">
+      <label for="message">Ton message</label>
+      <textarea id="message" name="message" required></textarea>
+      <button class="bouton" type="submit">Envoyer le message</button>
+      <p class="retour-envoi" id="retour-envoi" role="status"></p>
+    </form>
+  </section>
+</div>
+<div class="espace"></div>
+</main>
+
+<footer class="bas">
+  <div class="large">
+    <p>Site fait par <a href="alan.html">Alan</a>, son fils.</p>
+    <a href="faq.html#ecrire">Écrire à Virginy</a>
+    <button class="partager" type="button">Partager la page</button>
+  </div>
+</footer>
+
+</body>
+</html>

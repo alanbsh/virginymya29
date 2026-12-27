@@ -1,0 +1,50 @@
+# Récupère les dernières vidéos de la chaîne YouTube, puis met le site en ligne.
+# Se lance à chaque modification du site, toutes les heures, ou à la main (onglet Actions).
+name: Mettre le site en ligne
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Dernières vidéos
+        id: videos
+        run: |
+          # Si YouTube ne répond pas, on garde la liste précédente.
+          if curl -sfL --retry 4 --retry-all-errors --retry-delay 5 -m 30 -o /tmp/v.xml "https://www.youtube.com/feeds/videos.xml?channel_id=UCEi0eXuOHOhxKQH757Lebrw" && grep -q "<entry>" /tmp/v.xml; then
+            liste() { grep -oE "<yt:videoId>[^<]+|^  <title>.*" "$1"; }
+            if [ "$(liste /tmp/v.xml)" != "$(liste videos.xml)" ]; then
+              cp /tmp/v.xml videos.xml
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add videos.xml
+              git commit -m "Nouvelles vidéos"
+              git push
+              echo "change=oui" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "::warning::YouTube n'a pas répondu, liste précédente gardée."
+          fi
+      - name: Fichiers du site
+        if: github.event_name != 'schedule' || steps.videos.outputs.change == 'oui'
+        run: mkdir _site && cp -r *.html *.css *.js *.xml favicon.* images _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'schedule' || steps.videos.outputs.change == 'oui'
+      - uses: actions/deploy-pages@v5
+        id: pages
+        if: github.event_name != 'schedule' || steps.videos.outputs.change == 'oui'

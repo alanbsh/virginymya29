@@ -145,6 +145,16 @@ h2{font-size:clamp(36px, 5.4vw, 64px)}
 .video .date{display:block; margin-top:4px; font-size:15px}
 .tout-voir{display:inline-block; font-weight:600}
 
+/* ---------- La maison en 3D ---------- */
+.accroche .entrer{margin-top:26px; background:var(--virginy); color:var(--nuit)}
+.maison3d{display:grid; grid-template-columns:1fr 1.3fr; overflow:hidden; border-radius:36px; background:var(--bonny); color:var(--nuit); text-decoration:none}
+.maison3d>div{align-self:center; padding:clamp(28px, 4.4vw, 60px)}
+.maison3d p{margin:18px 0 28px; font-size:20px; max-width:22em}
+.maison3d img{width:100%; height:100%; min-height:300px; object-fit:cover; transition:transform .6s ease}
+.maison3d:hover img{transform:scale(1.03)}
+.maison3d:hover .bouton{transform:translateY(-3px) rotate(-1deg)}
+@media (max-width:860px){ .maison3d{grid-template-columns:1fr} .maison3d img{order:-1; min-height:0; aspect-ratio:16/10} }
+
 /* ---------- La vidéo pour commencer ---------- */
 .debut{
   position:relative; isolation:isolate; overflow:hidden; margin-top:clamp(56px, 8vw, 96px);

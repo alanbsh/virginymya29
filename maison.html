@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr" class="visite">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La maison de la tribu en 3D | Virginy &amp; Mya</title>
+<meta name="description" content="Entre dans la maison de la tribu en 3D : une pièce pour Virginy, Mya, Vicky et Bonny, les dernières vidéos aux murs, et la plage au bout du chemin.">
+<link rel="canonical" href="https://alanbsh.github.io/virginymya29/maison.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://alanbsh.github.io/virginymya29/maison.html">
+<meta property="og:title" content="La maison de la tribu en 3D">
+<meta property="og:description" content="Une pièce pour Virginy, Mya, Vicky et Bonny, les dernières vidéos aux murs, et la plage au bout du chemin.">
+<meta property="og:image" content="https://alanbsh.github.io/virginymya29/images/maison-3d.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800&amp;family=TikTok+Sans:wght@300..900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="maison.css">
+<script>
+  // Avant l'affichage, pour éviter un flash blanc en mode sombre
+  (function(){
+    var t; try{ t = localStorage.getItem('vm29-theme'); }catch(e){}
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  })();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="site.js" defer></script>
+<script src="maison-pieces.js" defer></script>
+<script src="maison-animaux.js" defer></script>
+<script src="maison-3d.js" defer></script>
+<script src="maison.js" defer></script>
+</head>
+<body>
+
+<div class="bandeau">
+<header class="large haut">
+  <a class="nom" href="index.html">Virginy &amp; Mya</a>
+  <a class="ancre" href="index.html#videos">Vidéos</a>
+  <a class="ancre" href="index.html#tribu">La tribu</a>
+  <a class="ancre" href="maison.html">Maison 3D</a>
+  <a href="faq.html">Questions</a>
+  <button class="theme" type="button" aria-label="Changer entre thème clair et sombre">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+  </button>
+</header>
+</div>
+
+<main>
+<h1 class="cache">La maison de la tribu en 3D</h1>
+<canvas id="visite" tabindex="0" aria-label="Visite de la maison en 3D. Flèches haut et bas pour marcher, gauche et droite pour aller d'une chose à l'autre, Entrée pour l'ouvrir."></canvas>
+<div id="voile" aria-hidden="true"></div>
+
+<p id="indice" hidden><svg viewBox="0 0 26 40" aria-hidden="true"><rect x="1.5" y="1.5" width="23" height="37" rx="11.5"/><path d="M13 9v7"/></svg><span></span></p>
+
+<div id="barre" hidden>
+  <button type="button" id="b-plan" aria-expanded="false" aria-controls="plan"><small>Plan</small><b id="piece-nom"></b></button>
+  <div id="pres">
+    <button type="button" class="pas" data-pas="-1" aria-label="Précédent">←</button>
+    <button type="button" id="b-voir"><b></b><small></small></button>
+    <button type="button" class="pas" data-pas="1" aria-label="Suivant">→</button>
+  </div>
+  <div id="avance" role="progressbar" aria-label="Avancée dans la visite" aria-valuemin="0" aria-valuemax="100"></div>
+</div>
+
+<aside id="plan" class="panneau" aria-label="Plan de la maison" hidden>
+  <div class="tete"><h2>Plan</h2><button type="button" class="fermer" data-ferme="plan" aria-label="Fermer le plan">✕</button></div>
+  <div id="plan-dessin"></div>
+  <div class="pied"><a href="index.html">Revenir au site</a><button class="partager" type="button">Partager la page</button></div>
+</aside>
+
+<aside id="panneau" class="panneau" aria-labelledby="panneau-nom" hidden>
+  <button type="button" class="fermer" data-ferme="panneau" aria-label="Fermer la fiche">✕</button>
+  <div id="panneau-corps" aria-live="polite"></div>
+  <div class="suivre"><button type="button" data-pas="-1">← Précédent</button><button type="button" data-pas="1">Suivant →</button></div>
+</aside>
+
+<div id="fin" hidden><h2>Fin de la visite</h2><button type="button" class="bouton" id="b-debut">Recommencer</button><a class="bouton corail" href="faq.html#ecrire">Écrire à Virginy</a></div>
+
+<dialog id="grand" aria-label="Photo en grand"><img alt=""><button type="button" class="fermer" aria-label="Fermer la photo">✕</button></dialog>
+
+<div id="chargement" role="status"><div>
+  <svg viewBox="0 0 100 96" aria-hidden="true"><ellipse cx="50" cy="68" rx="25" ry="20"/><ellipse cx="17" cy="43" rx="10" ry="14"/><ellipse cx="37" cy="22" rx="10" ry="15"/><ellipse cx="63" cy="22" rx="10" ry="15"/><ellipse cx="83" cy="43" rx="10" ry="14"/></svg>
+  <p>La tribu arrive…</p><div class="jauge"><i></i></div>
+  <noscript><p>La visite a besoin de JavaScript. <a href="index.html">Revenir au site</a></p></noscript>
+</div></div>
+<div id="secours" hidden><div><h2>La maison en 3D ne s'ouvre pas ici</h2><p id="secours-txt"></p><a class="bouton" href="index.html#tribu">Voir la tribu</a> <button type="button" class="bouton" onclick="location.reload()">Réessayer</button></div></div>
+</main>
+
+</body>
+</html>

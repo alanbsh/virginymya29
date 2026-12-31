@@ -76,7 +76,7 @@ function sculpterTribu(T, mobile) {
   const truffe = (g, x, y, z, a, b, c, coul, trous) => { const m = new T.Mesh(new T.SphereGeometry(1, 28, 20), brillant(coul)); m.material.roughness = .42; m.scale.set(a, b, c); m.position.set(x, y, z); g.add(m); if (trous) for (const s of [-1, 1]) { const t = new T.Mesh(new T.SphereGeometry(a * .22, 12, 10), new T.MeshBasicMaterial({color: 0x050304})); t.position.set(x + s * a * .5, y - b * .12, z + c * .8); g.add(t); } };
 
   // ---------- Bergers australiens assis ----------
-  const NOIR = "#17161a", BLANC = "#efece6", ROUX = "#b0693a", CREME = "#e2dace";
+  const NOIR = "#161618", BLANC = "#f2f1ee"; // Mya et Vicky sont noires et blanches, sans une touche de roux
   const corpsChien = [boule(0, .25, -.13, .155, .2, .17, .06, 0, "dos"), os(0, .28, -.1, 0, .52, .02, .15, .125, .08, "dos"), boule(0, .43, .1, .115, .17, .09, .07, 0, "poitrail"), os(0, .5, .02, 0, .68, .06, .125, .1, .07, "cou"),
     ...deux(boule, .125, .15, -.07, .08, .15, .16, .05, 0, "cuisse"), ...deux(os, .082, .42, .1, .088, .06, .15, .056, .04, .035, "avant"), ...deux(boule, .09, .035, .178, .046, .036, .062, .025, 0, "patte"), ...deux(boule, .155, .035, .1, .045, .036, .085, .03, 0, "arriere"), boule(0, .09, -.31, .07, .06, .09, .06, 0, "queue")];
   const teteChien = [os(0, -.1, -.06, 0, .02, -.02, .105, .1, .06, "cou"), boule(0, .075, .005, .1, .097, .112, .05, 0, "crane"), ...deux(boule, .055, .025, .0, .066, .07, .08, .05, 0, "joue"), os(0, .04, .08, 0, .032, .18, .053, .037, .035, "museau"), os(0, .072, .08, 0, .054, .178, .032, .026, .03, "museau"), os(0, -.002, .07, 0, -.006, .155, .036, .022, .012, "menton"),
@@ -85,28 +85,28 @@ function sculpterTribu(T, mobile) {
     const mya = nom === "mya", g = new T.Group(), tete = new T.Group(); tete.position.set(0, .665, .075); g.add(tete);
     const corps = mailler(corpsChien, mobile ? .017 : .0145, (x, y, z, t) => {
       const f = ondes(x, y, z) * .018; let c = NOIR, l = .04;
-      if (t === "avant" || t === "patte") { l = t === "patte" ? .006 : .016; c = BLANC; if (y + f > (mya ? .36 : .3)) c = abs(x) + f > .085 ? NOIR : BLANC; else if (mya && x < 0 && y + f > .1) c = ROUX; else if (!mya && y + f > .23 && abs(x) > .09) c = ROUX; }
-      else if (t === "arriere") { c = BLANC; l = .008; if (z < .08 + f) c = ROUX; }
-      else if (t === "cuisse") { c = y + f < .09 && z > -.02 ? ROUX : NOIR; l = .034; }
+      if (t === "avant" || t === "patte") { l = t === "patte" ? .006 : .016; c = BLANC; if (y + f > (mya ? .36 : .3)) c = abs(x) + f > .085 ? NOIR : BLANC; else if (mya && x < 0 && y + f > .13) c = NOIR; }
+      else if (t === "arriere") { c = BLANC; l = .008; if (z < .075 + f) c = NOIR; }
+      else if (t === "cuisse") { c = NOIR; l = .034; }
       else if (t === "queue") l = .045;
       if (t === "poitrail" || t === "cou" || t === "dos") { const blanc = y > .5 + f - (z < 0 ? -.045 : .02) || (z > .045 + f * 1.4 && abs(x) < .105 + f); c = blanc ? BLANC : NOIR; l = blanc ? .055 : .042; if (y < .3 && blanc) l = .04; }
       return [c, l];
     });
     const face = mailler(teteChien, mobile ? .0098 : .0084, (x, y, z, t) => {
       const f = ondes(x * 1.7, y * 1.7, z * 1.7) * .009; let c = BLANC, l = .012;
-      if (t === "museau" || t === "menton") { l = z > .13 ? .0032 : .006; if (z > .15 && y < .02) c = CREME; if (z > .075 && abs(y - .009 - abs(x) * .2) < .0034 && z > .098) { c = "#4d3c3a"; l = .001; } if (z > .19 && abs(x) < .003 && y < .045 && y > .0) { c = "#4d3c3a"; l = .001; } if (!mya) for (const [a, b, d] of [[-.02, .1, .1], [.018, .085, .14], [-.03, .06, .15], [.034, .05, .15], [.008, .095, .125], [-.012, .083, .155], [.03, .078, .12]]) if (hypot(x - a, y - b, z - d) < .0085) c = "#4a4548"; }
+      if (t === "museau" || t === "menton") { l = z > .13 ? .0032 : .006; if (z > .075 && abs(y - .009 - abs(x) * .2) < .0034 && z > .098) { c = "#4d3c3a"; l = .001; } if (z > .19 && abs(x) < .003 && y < .045 && y > .0) { c = "#4d3c3a"; l = .001; } if (!mya) for (const [a, b, d] of [[-.02, .1, .1], [.018, .085, .14], [-.03, .06, .15], [.034, .05, .15], [.008, .095, .125], [-.012, .083, .155], [.03, .078, .12]]) if (hypot(x - a, y - b, z - d) < .0085) c = "#4a4548"; }
       if (t === "crane") l = z > .06 ? .008 : .02;
       if (t === "joue" || t === "cou") l = z > .05 ? .014 : .042;
-      if (t === "oreille") { c = NOIR; l = y < .06 ? .034 : y > .115 ? .013 : .02; if (mya && z > .035 && abs(x) < .125) c = ROUX; }
+      if (t === "oreille") { c = NOIR; l = y < .06 ? .034 : y > .115 ? .013 : .02; }
       else if (t !== "museau" && t !== "menton") {
         const bord = mya ? (x < 0 ? .078 : .092) : .068; if (abs(x) > bord + f && y > (mya ? .0 : -.015) + f && z < (mya ? .06 : .075)) c = NOIR;
-        if (!mya && x < 0) { if (hypot((x + .058) / .036, (y - .09) / .05) < 1 + f * 9 && z > .02) c = NOIR; if (hypot(x + .03, y - .124, (z - .085) * .6) < .0145) c = ROUX; if (hypot(x + .083, y - .045, (z - .05) * .6) < .024) c = ROUX; }
+        if (!mya && x < 0) { if (hypot((x + .058) / .036, (y - .09) / .05) < 1 + f * 9 && z > .02) c = NOIR; }
       }
       const pr = min(hypot(x - .046, y - .088, z - .102), hypot(x + .046, y - .088, z - .102)); if (pr < .03) l = min(l, .0035); return [c, l];
     });
     g.add(fourrure(corps, 190)); tete.add(fourrure(face, 260));
-    if (mya) { oeil(tete, -.046, .088, .0935, .0205, "#9ccbe9", .36); oeil(tete, .046, .088, .0935, .0205, "#5b3820", .5); }
-    else { oeil(tete, -.046, .088, .0935, .0205, "#b26a2e", .44); oeil(tete, .046, .088, .0935, .0205, "#b26a2e", .44); const lg = new T.Mesh(new T.SphereGeometry(1, 24, 16), brillant("#ee8f9b")); lg.material.roughness = .5; lg.scale.set(.0175, .0055, .032); lg.position.set(.003, -.008, .176); lg.rotation.x = .75; tete.add(lg); }
+    if (mya) { oeil(tete, -.046, .088, .0935, .0205, "#9ccbe9", .36); oeil(tete, .046, .088, .0935, .0205, "#6a4023", .46); }
+    else { oeil(tete, -.046, .088, .0935, .0205, "#6a4023", .46); oeil(tete, .046, .088, .0935, .0205, "#6a4023", .46); const lg = new T.Mesh(new T.SphereGeometry(1, 24, 16), brillant("#ee8f9b")); lg.material.roughness = .5; lg.scale.set(.0175, .0055, .032); lg.position.set(.003, -.008, .176); lg.rotation.x = .75; tete.add(lg); }
     truffe(tete, 0, .058, .212, .026, .0195, .019, 0x0d0c0e, true); g.userData = {tete, haut: .95}; return g;
   }
 

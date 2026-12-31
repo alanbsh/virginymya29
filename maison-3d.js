@@ -6,26 +6,26 @@ function tracerMaison(site) {
   const ajoute = (z, o) => { o.zone = z; z.choses.push(o); choses.push(o); return o; };
   const mur = (o, x, z, cote) => Object.assign(o, {x, z, ry: cote ? -cote * Math.PI / 2 : 0, nx: -cote || 0, nz: cote ? 0 : 1});
   const jardin = {id: "jardin", nom: "Le jardin", couleur: "#7fae5e", z0: 14, z1: 0, choses: []}; zones.push(jardin);
-  ajoute(jardin, {type: "lettre", nom: "La boîte aux lettres", x: 2.6, z: 5.2, y: 1.15, l: .5, h: .5, ry: -.5, nx: Math.sin(-.5), nz: Math.cos(-.5), arret: 8.2, poids: .35});
-  for (const [qui, x, z] of [["mya", -1.5, 2.9], ["vicky", 1.55, 2.75], ["bonny", 1.0, 3.5]]) { const m = site.membres.find(m => m.id === qui); if (m) ajoute(jardin, {type: "animal", accueil: true, qui, nom: m.nom, x, z, sol: -.07, y: .7, l: .9, h: 1.1, ry: 0, nx: 0, nz: 1, arret: z + 3.4, poids: 0}); }
+  ajoute(jardin, {type: "lettre", nom: "La boîte aux lettres", x: 2.6, z: 5.2, y: 1.15, l: .5, h: .5, ry: -.5, nx: Math.sin(-.5), nz: Math.cos(-.5)});
+  for (const [qui, x, z] of [["mya", -1.5, 2.9], ["vicky", 1.55, 2.75], ["bonny", 1.0, 3.5]]) { const m = site.membres.find(m => m.id === qui); if (m) ajoute(jardin, {type: "animal", accueil: true, qui, nom: m.nom, x, z, sol: -.07, y: .7, l: .9, h: 1.1, ry: 0, nx: 0, nz: 1}); }
   let z0 = -EP, xe = 0, e = 1;
   for (const m of site.membres) {
     const p = PIECES[m.id] || PIECE_NEUVE, L = 9.6, z1 = z0 - L, cp = xe ? e : -e, xs = e * 2.3, z = {id: m.id, nom: m.nom, titre: "Chez " + m.nom, couleur: m.couleur, piece: p, membre: m, z0, z1, L, H: HAUT, xe, xs, e, cp, choses: []}; zones.push(z);
-    ajoute(z, mur({type: "membre", m, nom: m.nom, l: 1.3, h: 2.3, y: 1.98, rz: .035 * cp, arret: z0 - .7, poids: 2.4}, cp * LARG / 2, z0 - 3.4, cp));
-    if (m.video) { const pay = m.video.paysage; ajoute(z, mur({type: "video", v: m.video, nom: m.video.titre || "Vidéo", l: pay ? 2.5 : 1.22, h: pay ? 1.41 : 2.17, y: pay ? 1.95 : 1.98, arret: z0 - 3.4, poids: 3.2}, -cp * LARG / 2, z0 - 6.1, -cp)); }
-    if (p.animal) ajoute(z, {type: "animal", qui: p.animal, nom: m.nom, x: -e * 1.75, z: z1 + 1.75, y: p.decor === "grimpe" ? 1.2 : .75, sol: p.decor === "grimpe" ? .86 : .16, l: .9, h: 1.1, ry: 0, nx: 0, nz: 1, arret: z1 + 3.75, poids: 1.5});
+    ajoute(z, mur({type: "membre", m, nom: m.nom, l: 1.3, h: 2.3, y: 1.98, rz: .035 * cp}, cp * LARG / 2, z0 - 3.4, cp));
+    if (m.video) { const pay = m.video.paysage; ajoute(z, mur({type: "video", v: m.video, nom: m.video.titre || "Vidéo", l: pay ? 2.5 : 1.22, h: pay ? 1.41 : 2.17, y: pay ? 1.95 : 1.98}, -cp * LARG / 2, z0 - 6.1, -cp)); }
+    if (p.animal) ajoute(z, {type: "animal", qui: p.animal, nom: m.nom, x: -e * 1.75, z: z1 + 1.75, y: p.decor === "grimpe" ? 1.2 : .75, sol: p.decor === "grimpe" ? .86 : .16, l: .9, h: 1.1, ry: 0, nx: 0, nz: 1});
     pts.push([xe, z0], [xe * .75, z0 - 1.4], [-cp * .5, z0 - 3.2], [cp * .35, z0 - 5.2], [e * 1.5, z1 + 2], [xs, z1 + .3]); z0 = z1 - EP; xe = xs; e = -e;
   }
   { // salle vidéo : par groupes de trois, à gauche puis à droite
     const v = site.videos.slice(0, SALLE_VIDEO.combien), g = Math.ceil(v.length / 3), L = 3 + g * 3.5 + 4.6, z1 = z0 - L, xs = e * 2.75, z = {id: "videos", nom: "Les vidéos", titre: "Les vidéos", couleur: SALLE_VIDEO.couleur, piece: SALLE_VIDEO, z0, z1, L, H: 3.9, xe, xs, e, choses: []}; zones.push(z);
     pts.push([xe, z0], [xe * .5, z0 - 1.6]);
-    v.forEach((a, i) => { const k = i / 3 | 0, c = (k % 2 ? -1 : 1) * (xe > 0 ? -1 : 1), zz = z0 - 3.3 - k * 3.5 - (i % 3 - 1) * 1.36; ajoute(z, mur({type: "video", v: a, nom: a.titre || "Vidéo du " + a.date, l: 1.16, h: 2.06, y: 2.02, arret: zz + 1.7, poids: 2, serre: .95}, c * LARG / 2, zz, c)); if (i % 3 === 1) pts.push([-c * .7, zz + 1]); });
-    if (site.debut) ajoute(z, mur({type: "video", v: site.debut, nom: site.debut.titre, ecran: true, l: 4.2, h: 2.36, y: 2.32, arret: z1 + 5, poids: 2.6}, -e * 1.35, z1, 0));
+    v.forEach((a, i) => { const k = i / 3 | 0, c = (k % 2 ? -1 : 1) * (xe > 0 ? -1 : 1), zz = z0 - 3.3 - k * 3.5 - (i % 3 - 1) * 1.36; ajoute(z, mur({type: "video", v: a, nom: a.titre || "Vidéo du " + a.date, l: 1.16, h: 2.06, y: 2.02}, c * LARG / 2, zz, c)); if (i % 3 === 1) pts.push([-c * .7, zz + 1]); });
+    if (site.debut) ajoute(z, mur({type: "video", v: site.debut, nom: site.debut.titre, ecran: true, l: 4.2, h: 2.36, y: 2.32}, -e * 1.35, z1, 0));
     pts.push([-e * .2, z1 + 5], [e * 1.9, z1 + 2.2], [xs, z1 + .3]); z0 = z1 - EP; xe = xs;
   }
   const plage = {id: "plage", nom: "La plage", titre: "La plage", couleur: "#f2a65e", z0, z1: z0 - 22, xe, choses: []}; zones.push(plage);
-  if (site.plage) ajoute(plage, {type: "photo", nom: "Virginy et Mya sur la plage", img: site.plage, alt: site.plageAlt, l: 3.2, h: 1.8, x: -3.5, y: 1.75, z: z0 - 6.6, ry: .55, nx: Math.sin(.55), nz: Math.cos(.55), arret: z0 - 3, poids: 2.4});
-  ajoute(plage, {type: "reseaux", nom: "Suivre la tribu", x: 3, y: 1.75, z: z0 - 10.2, l: 1.7, h: 1.9, ry: -.45, nx: Math.sin(-.45), nz: Math.cos(-.45), arret: z0 - 6.9, poids: 1.9});
+  if (site.plage) ajoute(plage, {type: "photo", nom: "Virginy et Mya sur la plage", img: site.plage, alt: site.plageAlt, l: 3.2, h: 1.8, x: -3.5, y: 1.75, z: z0 - 6.6, ry: .55, nx: Math.sin(.55), nz: Math.cos(.55)});
+  ajoute(plage, {type: "reseaux", nom: "Suivre la tribu", x: 3, y: 1.75, z: z0 - 10.2, l: 1.7, h: 1.9, ry: -.45, nx: Math.sin(-.45), nz: Math.cos(-.45)});
   pts.push([xe, z0], [xe * .6, z0 - 2.4], [.3, z0 - 5.4], [0, z0 - 8.5], [0, z0 - 11.6]);
   return {zones, choses, pts, OEIL, EP, LARG, HAUT, ARCHE, plage};
 }
